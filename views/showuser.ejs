@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Registered Doctors</title>
+</head>
+<body>
+   <%-include("./partials/Header") %>
+    <div class="container py-4">
+        <h1 class="mb-4">📋 Registered Doctors</h1>
+        <p class="text-muted">Admin Panel - Manage all registered doctors</p>
+        <form action="/search-user" method="GET" class="row g-2 mb-4">
+            <div class="col-auto">
+                <input type="text" name="name" class="form-control" placeholder="Search doctor by name">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+
+        <% if(users.length === 0) { %>
+            <div class="alert alert-info">No doctors registered yet.</div>
+        <% } else { %>
+            <div class="row">
+            <% users.forEach((user) => { %>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= user.name %></h5>
+                            <p class="text-muted"><strong>Specialization:</strong> <%= user.specialization %></p>
+                            <p class="mb-2"><strong>📧 Email:</strong> <small><%= user.email %></small></p>
+                            <p class="mb-2"><strong>📞 Phone:</strong> <%= user.phone %></p>
+                            <p class="mb-2"><strong>🎓 Qualifications:</strong> <%= user.qualifications %></p>
+                            <p class="mb-2"><strong>⏳ Experience:</strong> <%= user.experience %></p>
+                            <p class="mb-2"><strong>📍 Clinic:</strong> <small><%= user.clinicAddress %></small></p>
+                            <p class="mb-3"><strong>Role:</strong> <span class="badge bg-<%= user.role === 'admin' ? 'danger' : 'success' %>"><%= user.role %></span></p>
+                            <p class="text-muted small">Registered: <%= new Date(user.createAt).toLocaleDateString() %></p>
+                            <div class="d-flex gap-2">
+                                <form action="/delete-user/<%=user._id %>" method="post" onsubmit="return confirm('Are you sure to delete this doctor?');" class="flex-grow-1">
+                                    <button type="submit" class="btn btn-sm btn-danger w-100">Delete</button>
+                                </form>
+                                <form action="/update-user/<%=user._id %>" method="post" onsubmit="return confirm('Are you sure to update this doctor?');" class="flex-grow-1">
+                                    <button type="submit" class="btn btn-sm btn-warning w-100">Edit</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

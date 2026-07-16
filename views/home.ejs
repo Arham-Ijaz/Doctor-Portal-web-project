@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Doctor Portal - Home</title>
+</head>
+<body>
+    <div class="page">
+    <%-include("partials/header")   %>
+    <main>
+    <div class="container my-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1 class="display-4 fw-bold">Welcome to Doctor Portal</h1>
+                <p class="lead mt-4">Your trusted platform for managing your medical practice and connecting with patients.</p>
+                <div class="mt-4">
+                    <a href="/registration" class="btn btn-primary btn-lg me-3">Register as Doctor</a>
+                    <a href="/login" class="btn btn-outline-primary btn-lg">Login</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <img src="/images/nature.webp" alt="Doctor Portal" class="img-fluid rounded">
+            </div>
+        </div>
+
+        <div class="row mt-5 pt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">📋 Manage Profile</h5>
+                        <p class="card-text">Create and update your professional profile with qualifications and specializations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">👥 Patient Management</h5>
+                        <p class="card-text">Keep track of your patients and medical records securely in one place.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">🔒 Secure Platform</h5>
+                        <p class="card-text">Your data is protected with enterprise-level security and encryption.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>    
+    <%-include("partials/Footer")   %>   
+</div>
+</body> 
+</html>

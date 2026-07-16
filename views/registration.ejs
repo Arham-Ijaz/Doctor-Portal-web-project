@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Doctor Registration</title>
+</head>
+<body>
+<%-include("./partials/Header") %>
+    <div class="container my-5" style="max-width: 600px;">
+        <h1 class="mb-4">Doctor Registration</h1>
+        <p class="text-muted">The first registered doctor will be created with admin access.</p>
+
+        <form action="/registration" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Full Name:</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email:</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone:</label>
+                <input type="tel" name="phone" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Specialization:</label>
+                <select name="specialization" class="form-control" required>
+                    <option value="">Select Specialization</option>
+                    <option value="Cardiology">Cardiology</option>
+                    <option value="Dermatology">Dermatology</option>
+                    <option value="Neurology">Neurology</option>
+                    <option value="Orthopedics">Orthopedics</option>
+                    <option value="Pediatrics">Pediatrics</option>
+                    <option value="General Medicine">General Medicine</option>
+                    <option value="Dentistry">Dentistry</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Qualifications:</label>
+                <input type="text" name="qualifications" class="form-control" placeholder="e.g. MBBS, MD" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Years of Experience:</label>
+                <input type="text" name="experience" class="form-control" placeholder="e.g. 5 years" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Clinic Address:</label>
+                <textarea name="clinicAddress" class="form-control" rows="3" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password:</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password:</label>
+                <input type="password" name="confirmPassword" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+
+        <% if(message) { %>
+        <div class="alert alert-danger mt-3" role="alert">
+            <%= message %>
+        </div>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/head') %>
+    <title>Upload Medical File</title>
+</head>
+<body>
+
+    <%- include('./partials/Header') %>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-4">📁 Upload Medical File</h2>
+                        
+                        <% if (message) { %>
+                            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                                <%= message %>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        <% } %>
+
+                        <form action="/upload" method="post" enctype="multipart/form-data">
+                            <div class="mb-4">
+                                <label for="uploadFile" class="form-label fw-bold">Select File to Upload:</label>
+                                <input 
+                                    type="file" 
+                                    id="uploadFile"
+                                    name="uploadFile" 
+                                    class="form-control form-control-lg" 
+                                    required
+                                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt"
+                                >
+                                <small class="text-muted d-block mt-2">
+                                    <strong>Max size:</strong> 20MB<br>
+                                    <strong>Accepted formats:</strong> PDF, DOC, DOCX, JPG, PNG, TXT
+                                </small>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="description" class="form-label fw-bold">File Description (Optional):</label>
+                                <textarea 
+                                    id="description"
+                                    name="description" 
+                                    class="form-control" 
+                                    rows="4" 
+                                    placeholder="Add a description for this file. Example: Patient medical report, Lab results, X-ray scan, etc."
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                📤 Upload File
+                            </button>
+                        </form>
+
+                        <a href="/profile" class="btn btn-outline-secondary btn-lg w-100 mt-3">
+                            Back to Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">📋 Your Uploaded Files</h4>
+                        
+                        <% if (files && files.length > 0) { %>
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>File Name</th>
+                                            <th>Size</th>
+                                            <th>Uploaded Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% files.forEach(file => { %>
+                                            <tr>
+                                                <td>
+                                                    <strong><%= file.originalName %></strong><br>
+                                                    <small class="text-muted"><%= file.description || 'No description' %></small>
+                                                </td>
+                                                <td>
+                                                    <small><%= (file.fileSize / 1024).toFixed(2) %> KB</small>
+                                                </td>
+                                                <td>
+                                                    <small><%= new Date(file.uploadedAt).toLocaleDateString() %></small>
+                                                </td>
+                                                <td>
+                                                    <a href="/download/<%= file.fileName %>" class="btn btn-sm btn-success">
+                                                        ⬇️ Download
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <% } else { %>
+                            <div class="alert alert-info text-center">
+                                📌 No files uploaded yet. Upload your first file above!
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
